@@ -17,13 +17,23 @@ function setPage(p){page=p;document.querySelectorAll('nav button').forEach(b=>b.
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
 async function render(){let items=await all(),owned=items.filter(x=>x.status==='Есть в коллекции').length,brands=new Set(items.map(x=>x.brand).filter(Boolean));
 let title={home:'Твоя коллекция',collection:'Моя коллекция',wishlist:'Хочу купить',favorites:'Избранное',stats:'Статистика'}[page],html='';
-if(page==='home'){html=`<section class="hero"><h1>Твоя парфюмерная коллекция</h1><p class="muted" style="font-size:11px">Версия 3.6</p><div class="stats"><div class="stat"><b>${items.length}</b><span>АРОМАТОВ</span></div><div class="stat"><b>${owned}</b><span>В КОЛЛЕКЦИИ</span></div><div class="stat"><b>${brands.size}</b><span>БРЕНДОВ</span></div></div></section><div class="actions"><button class="btn primary" onclick="formOpen()">＋ Добавить аромат</button><button class="btn" onclick="setPage('collection')">Открыть коллекцию</button></div><h2>Недавно добавленные</h2>${cards(items.slice().sort((a,b)=>b.created-a.created).slice(0,4))}`}
+if(page==='home'){html=`<section class="hero"><h1>Твоя парфюмерная коллекция</h1><p class="muted" style="font-size:11px">Версия 3.7</p><div class="stats"><div class="stat"><b>${items.length}</b><span>АРОМАТОВ</span></div><div class="stat"><b>${owned}</b><span>В КОЛЛЕКЦИИ</span></div><div class="stat"><b>${brands.size}</b><span>БРЕНДОВ</span></div></div></section><div class="actions"><button class="btn primary" onclick="formOpen()">＋ Добавить аромат</button><button class="btn" onclick="setPage('collection')">Открыть коллекцию</button></div><h2>Недавно добавленные</h2>${cards(items.slice().sort((a,b)=>b.created-a.created).slice(0,4))}`}
 else if(page==='stats'){html=`<h1>${title}</h1><div class="stats">${[['Всего ароматов',items.length],['Брендов',brands.size],['Избранное',items.filter(x=>x.favorite).length],['Хочу купить',items.filter(x=>x.status==='Хочу купить').length]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0].toUpperCase()}</span></div>`).join('')}</div><h2>Распределение по полу</h2>${['Женский','Мужской','Унисекс'].map(g=>`<div class="detailrow">${g}<b style="float:right;display:inline">${items.filter(x=>x.gender===g).length}</b></div>`).join('')}`}
 else{let filtered=items.filter(x=>page==='wishlist'?x.status==='Хочу купить':page==='favorites'?x.favorite:true);html=`<h1>${title}</h1><div class="actions"><button class="btn primary" onclick="formOpen()">＋ Добавить аромат</button></div><div class="toolbar"><input id="search" placeholder="Поиск по бренду, названию или нотам"><select id="sort"><option value="new">Сначала новые</option><option value="brand">По бренду</option><option value="name">По названию</option><option value="rating">По оценке</option></select></div><div id="results">${cards(filtered.slice().sort((a,b)=>b.created-a.created))}</div>`}
 $('#app').innerHTML=html;if($('#search')){$('#search').oninput=()=>filterCards();$('#sort').onchange=()=>filterCards()}
 }
 async function filterCards(){let items=await all(),search=$('#search'),result=$('#results');if(!search||!result)return;let q=search.value.toLowerCase(),sort=$('#sort').value;items=items.filter(x=>(page==='wishlist'?x.status==='Хочу купить':page==='favorites'?x.favorite:true)&&([displayName(x),x.brand,x.name,x.original,x.top,x.middle,x.base,x.notes].join(' ').toLowerCase().includes(q)));if(sort==='brand')items.sort((a,b)=>(a.brand||'').localeCompare(b.brand||'')||(a.name||'').localeCompare(b.name||''));if(sort==='name')items.sort((a,b)=>(a.name||'').localeCompare(b.name||''));if(sort==='rating')items.sort((a,b)=>(b.rating||0)-(a.rating||0));if(sort==='new')items.sort((a,b)=>b.created-a.created);result.innerHTML=cards(items)}
 function displayName(x){return [x.brand,x.name].map(v=>String(v??'').trim()).filter(Boolean).join(' - ')}
+function parsePerfumeName(value,existing){
+ const full=String(value??'').trim();
+ if(existing&&full===displayName(existing))return {brand:existing.brand||'',name:existing.name||''};
+ const sep=/\s+[-–—]\s+/.exec(full);
+ if(sep){
+   const brand=full.slice(0,sep.index).trim(),name=full.slice(sep.index+sep[0].length).trim();
+   if(brand&&name)return {brand,name};
+ }
+ return {brand:'',name:full};
+}
 // Disable the browser's native coloured tap overlay, preserving accessible keyboard focus.
 if(document.head&&document.createElement){
   const tapStyle=document.createElement('style');
@@ -62,8 +72,7 @@ async function formOpen(id=null){
   try{
   let existing=(await all()).find(x=>x.id===id);if(version!==formVersion)return;
   $('#sheet').innerHTML=`<div class="sheethead"><h2>${existing?'Редактировать аромат':'Новый аромат'}</h2><button class="close" onclick="closeModal()">×</button></div><form id="perfForm"><div class="gridform">
-  ${field('brand','Бренд',existing?.brand||'','placeholder="Lattafa"')}
-  ${field('name','Название аромата *',existing?.name||'','required placeholder="Например, Liquid Brun"')}
+  ${field('name','Аромат',existing?displayName(existing):'','required placeholder="Например, Afnan - 9 PM"')}
   ${photoField('photo','Фото моего аромата',existing?.photo||'')}
   ${selectField('gender','Пол',['Женский','Мужской','Унисекс'],existing?.gender||'Унисекс')}
   ${selectField('type','Тип аромата',['Оригинал','Клон','Вдохновлённый аромат','Самостоятельная композиция'],existing?.type||'Оригинал')}
@@ -91,7 +100,7 @@ async function formOpen(id=null){
   let ownPhoto=bindPhoto('photo',existing?.photo),originalPhoto=bindPhoto('originalPhoto',existing?.originalPhoto);
   $('#perfForm').onsubmit=async e=>{e.preventDefault();let button=$('#saveButton'),info=$('#formMessage');if(button.disabled)return;if(!val('name')){info.textContent='Укажи название аромата.';return}button.disabled=true;button.textContent='Сохраняю…';info.textContent='';let photoControls=['photo','photoClear','originalPhoto','originalPhotoClear'].map(id=>$('#'+id));photoControls.forEach(el=>el.disabled=true);
     try{await Promise.all([ownPhoto.pending,originalPhoto.pending]);if(version!==formVersion)return;if(ownPhoto.failed||originalPhoto.failed)throw new Error('Выбери другую фотографию или убери её.');
-    let item={...existing,name:val('name'),brand:val('brand'),gender:val('gender'),type:val('type'),status:val('status'),original:val('original'),concentration:val('concentration'),top:val('top'),middle:val('middle'),base:val('base'),notes:val('notes'),rating:val('rating'),longevity:val('longevity'),sillage:val('sillage'),review:val('review'),photo:ownPhoto.data,originalPhoto:originalPhoto.data,favorite:$('#favorite').checked,created:existing?.created||Date.now()};
+    let item={...existing,...parsePerfumeName(val('name'),existing),gender:val('gender'),type:val('type'),status:val('status'),original:val('original'),concentration:val('concentration'),top:val('top'),middle:val('middle'),base:val('base'),notes:val('notes'),rating:val('rating'),longevity:val('longevity'),sillage:val('sillage'),review:val('review'),photo:ownPhoto.data,originalPhoto:originalPhoto.data,favorite:$('#favorite').checked,created:existing?.created||Date.now()};
     await save(item);if(version!==formVersion)return;closeModal();setPage(item.status==='Хочу купить'?'wishlist':'collection');
     }catch(error){if(version===formVersion){info.textContent=message(error);button.disabled=false;photoControls.forEach(el=>el.disabled=false);button.textContent='Сохранить аромат'}}
   };
