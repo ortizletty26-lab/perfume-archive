@@ -17,14 +17,34 @@ function setPage(p){page=p;document.querySelectorAll('nav button').forEach(b=>b.
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
 async function render(){let items=await all(),owned=items.filter(x=>x.status==='Есть в коллекции').length,brands=new Set(items.map(x=>x.brand).filter(Boolean));
 let title={home:'Твоя коллекция',collection:'Моя коллекция',wishlist:'Хочу купить',favorites:'Избранное',stats:'Статистика'}[page],html='';
-if(page==='home'){html=`<section class="hero"><h1>Твоя парфюмерная коллекция</h1><p class="muted" style="font-size:11px">Версия 3.5</p><div class="stats"><div class="stat"><b>${items.length}</b><span>АРОМАТОВ</span></div><div class="stat"><b>${owned}</b><span>В КОЛЛЕКЦИИ</span></div><div class="stat"><b>${brands.size}</b><span>БРЕНДОВ</span></div></div></section><div class="actions"><button class="btn primary" onclick="formOpen()">＋ Добавить аромат</button><button class="btn" onclick="setPage('collection')">Открыть коллекцию</button></div><h2>Недавно добавленные</h2>${cards(items.slice().sort((a,b)=>b.created-a.created).slice(0,4))}`}
+if(page==='home'){html=`<section class="hero"><h1>Твоя парфюмерная коллекция</h1><p class="muted" style="font-size:11px">Версия 3.6</p><div class="stats"><div class="stat"><b>${items.length}</b><span>АРОМАТОВ</span></div><div class="stat"><b>${owned}</b><span>В КОЛЛЕКЦИИ</span></div><div class="stat"><b>${brands.size}</b><span>БРЕНДОВ</span></div></div></section><div class="actions"><button class="btn primary" onclick="formOpen()">＋ Добавить аромат</button><button class="btn" onclick="setPage('collection')">Открыть коллекцию</button></div><h2>Недавно добавленные</h2>${cards(items.slice().sort((a,b)=>b.created-a.created).slice(0,4))}`}
 else if(page==='stats'){html=`<h1>${title}</h1><div class="stats">${[['Всего ароматов',items.length],['Брендов',brands.size],['Избранное',items.filter(x=>x.favorite).length],['Хочу купить',items.filter(x=>x.status==='Хочу купить').length]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0].toUpperCase()}</span></div>`).join('')}</div><h2>Распределение по полу</h2>${['Женский','Мужской','Унисекс'].map(g=>`<div class="detailrow">${g}<b style="float:right;display:inline">${items.filter(x=>x.gender===g).length}</b></div>`).join('')}`}
 else{let filtered=items.filter(x=>page==='wishlist'?x.status==='Хочу купить':page==='favorites'?x.favorite:true);html=`<h1>${title}</h1><div class="actions"><button class="btn primary" onclick="formOpen()">＋ Добавить аромат</button></div><div class="toolbar"><input id="search" placeholder="Поиск по бренду, названию или нотам"><select id="sort"><option value="new">Сначала новые</option><option value="brand">По бренду</option><option value="name">По названию</option><option value="rating">По оценке</option></select></div><div id="results">${cards(filtered.slice().sort((a,b)=>b.created-a.created))}</div>`}
 $('#app').innerHTML=html;if($('#search')){$('#search').oninput=()=>filterCards();$('#sort').onchange=()=>filterCards()}
 }
 async function filterCards(){let items=await all(),search=$('#search'),result=$('#results');if(!search||!result)return;let q=search.value.toLowerCase(),sort=$('#sort').value;items=items.filter(x=>(page==='wishlist'?x.status==='Хочу купить':page==='favorites'?x.favorite:true)&&([displayName(x),x.brand,x.name,x.original,x.top,x.middle,x.base,x.notes].join(' ').toLowerCase().includes(q)));if(sort==='brand')items.sort((a,b)=>(a.brand||'').localeCompare(b.brand||'')||(a.name||'').localeCompare(b.name||''));if(sort==='name')items.sort((a,b)=>(a.name||'').localeCompare(b.name||''));if(sort==='rating')items.sort((a,b)=>(b.rating||0)-(a.rating||0));if(sort==='new')items.sort((a,b)=>b.created-a.created);result.innerHTML=cards(items)}
 function displayName(x){return [x.brand,x.name].map(v=>String(v??'').trim()).filter(Boolean).join(' - ')}
-function cards(items){if(!items.length)return '<div class="empty">Пока здесь пусто.<br>Добавь первый аромат в свой архив.</div>';return `<div class="cards">${items.map(x=>`<article class="card" style="cursor:pointer" onclick="detail(${Number(x.id)})">${cardPhotos(x)}<div class="cardbody"><h3 style="overflow-wrap:anywhere">${esc(displayName(x))}</h3>${x.gender?`<span class="tag">${esc(x.gender)}</span>`:''}<div class="cardfoot"><span>★ ${esc(x.rating||'—')}</span><button class="btn small" onclick="event.stopPropagation();detail(${Number(x.id)})">Подробнее</button></div></div></article>`).join('')}</div>`}
+// Disable the browser's native coloured tap overlay, preserving accessible keyboard focus.
+if(document.head&&document.createElement){
+  const tapStyle=document.createElement('style');
+  tapStyle.textContent=`
+    .card,.card *{-webkit-tap-highlight-color:transparent}
+    .card:active,.card.is-pressed{
+      outline:2px solid #fff;outline-offset:1px;
+      border-radius:0;
+    }
+    .card:has(:focus-visible){outline:2px solid #fff;outline-offset:1px}
+  `;
+  document.head.appendChild(tapStyle);
+}
+function openCard(event,id){
+  const card=event.currentTarget?.closest('.card');
+  if(!card)return detail(id);
+  if(card.classList.contains('is-pressed'))return;
+  card.classList.add('is-pressed');
+  setTimeout(()=>{card.classList.remove('is-pressed');detail(id).catch(e=>alert(message(e)))},110);
+}
+function cards(items){if(!items.length)return '<div class="empty">Пока здесь пусто.<br>Добавь первый аромат в свой архив.</div>';return `<div class="cards">${items.map(x=>`<article class="card" style="cursor:pointer" onclick="openCard(event,${Number(x.id)})">${cardPhotos(x)}<div class="cardbody"><h3 style="overflow-wrap:anywhere">${esc(displayName(x))}</h3>${x.gender?`<span class="tag">${esc(x.gender)}</span>`:''}<div class="cardfoot"><span>★ ${esc(x.rating||'—')}</span><button class="btn small" onclick="event.stopPropagation();openCard(event,${Number(x.id)})">Подробнее</button></div></div></article>`).join('')}</div>`}
 function bottleImage(data,label,style=''){return data?`<img src="${esc(data)}" alt="${esc(label)}" style="width:100%;height:100%;object-fit:contain;display:block;${style}">`:`<div style="font-size:11px;color:var(--muted);text-align:center;padding:8px">${esc(label)}<br>Нет фото</div>`}
 function cardPhotos(x){
  return `<div class="photo">${x.photo?bottleImage(x.photo,'Фото моего аромата'):'ФОТО АРОМАТА'}</div>`;
