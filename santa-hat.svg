@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+<defs>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#ff314b"/><stop offset=".48" stop-color="#e5142c"/><stop offset="1" stop-color="#a6071a"/></linearGradient>
+  <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#fff8f6"/><stop offset="1" stop-color="#d5c9ce"/></linearGradient>
+</defs>
+<!-- A loose, curved red Santa cap, with a folded tip hanging down. -->
+<path d="M12 52C15 38 23 25 35 18 46 12 62 4 75 7 87 9 98 18 105 27 112 39 104 48 105 59 105 69 113 76 109 83L98 85C100 75 91 69 88 61 85 51 84 41 79 34 71 42 57 47 44 50 31 54 22 58 12 52Z" fill="url(#red)" stroke="#220b0f" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M34 22Q51 15 68 13 54 20 47 27L27 32Z" fill="#ff6372" opacity=".8"/>
+<path d="M69 21Q84 22 91 36 96 48 94 61 96 72 102 79" fill="none" stroke="#7d0715" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M81 17Q91 18 99 32L102 41" fill="none" stroke="#ff5c6e" stroke-width="2" stroke-linecap="round"/>
+<!-- Fluffy snow-white cuff and its soft grey shadow. -->
+<path d="M10 44Q14 48 16 40Q18 43 23 45Q23 40 27 39Q27 44 33 44Q35 40 39 40Q38 44 44 44Q47 39 51 41Q51 44 56 44Q61 40 65 43Q64 47 70 46Q75 43 77 48Q83 45 84 51Q81 54 85 56Q89 62 81 63Q84 69 77 70Q73 68 70 74Q64 78 60 72Q55 78 49 73Q44 77 38 72Q32 76 27 70Q20 73 17 67Q9 70 8 64Q4 62 10 57Q2 54 7 50Q11 50 10 44Z" fill="url(#fur)" stroke="#251517" stroke-width="2.1" stroke-linejoin="round"/>
+<path d="M12 59q5 7 12 5q2 6 8 3q4 5 10 0q5 6 11 2q6 5 12 0q6 4 10-2l5-1" fill="none" stroke="#bcb1b8" stroke-width="1.5" stroke-linecap="round"/>
+<!-- Pom-pom, irregular tufts rather than a plain circle. -->
+<path d="M97 75Q100 71 104 76Q108 72 111 78Q117 77 116 83Q119 87 113 90Q115 95 109 95Q105 99 102 94Q97 98 94 92Q88 91 92 86Q86 82 93 80Q92 75 97 75Z" fill="url(#fur)" stroke="#251517" stroke-width="2" stroke-linejoin="round"/>
+</svg>

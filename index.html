@@ -21,11 +21,13 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-conten
 
 body{background-image:url("festive.svg"),radial-gradient(ellipse at top,#30152b 0,#100d10 60%);background-size:280px 280px,100% 100%;background-attachment:scroll}
 header{background:#100d10f5;backdrop-filter:none}
-.hero{background-color:#1c131c;background-image:linear-gradient(135deg,#291722e8,#171217e3),url("festive.svg");padding-top:25px;border-color:#723b605f}
-.festive-title{line-height:1.55;position:relative}
-.hat-letter{position:relative;display:inline-block}
-.hat-letter:before{content:"";position:absolute;left:45%;top:-4px;transform:translateX(-50%) rotate(-12deg);width:18px;height:12px;background:#d43765;border-radius:12px 12px 2px 2px;border-bottom:3px solid #fff4f8;box-shadow:0 0 6px #ff5ba7a0;pointer-events:none}
-.hat-letter:after{content:"";width:5px;height:5px;border-radius:50%;background:#fff4f8;position:absolute;top:-7px;left:calc(45% + 4px);pointer-events:none}
+.hero{background-color:#1c131c;background-image:linear-gradient(135deg,#291722e8,#171217e3),url("festive.svg");padding-top:30px;border-color:#723b605f}
+.festive-title{font:clamp(16px,5.25vw,26px)/1.27 Georgia,serif;text-align:center;position:relative;margin:0 auto 9px;padding-top:10px}
+.festive-title .title-line{display:block;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.festive-title .second-line{margin-top:22px}
+.hat-letter{position:relative;display:inline}
+.hat-letter:before{content:"";position:absolute;left:46%;top:-23px;transform:translateX(-44%) rotate(-12deg);width:36px;height:29px;background:url("santa-hat.svg") center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 1px 2px #0009)}
+.second-line .hat-letter:before{transform:translateX(-43%) rotate(9deg);width:33px;height:27px;top:-21px}
 nav{backdrop-filter:none;background:#130f14;gap:2px;align-items:flex-start}
 nav button{flex:1;min-width:0;font-size:10px;padding:4px 1px;line-height:1.2;overflow-wrap:anywhere;white-space:normal}
 nav span{font-size:19px}
