@@ -1,5 +1,5 @@
-const CACHE='perfume-archive-v3.7';
-const ASSETS=['./','./index.html','./app.js','./manifest.json','./icon.svg'];
+const CACHE='perfume-archive-v4.0';
+const ASSETS=['./','./index.html','./app.js','./manifest.json','./icon.svg','./icon.svg?v=4','./festive.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('perfume-archive-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
@@ -9,3 +9,4 @@ self.addEventListener('fetch',e=>{
     return response;
   }).catch(async()=>await caches.match(e.request)||(e.request.mode==='navigate'?await caches.match('./index.html'):Response.error())));
 });
+

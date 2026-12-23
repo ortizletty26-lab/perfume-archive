@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100d10"><meta name="description" content="Личный парфюмерный архив">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg?v=4" type="image/svg+xml">
 <title>PERFUME ARCHIVE</title>
 <style>
 :root{--bg:#100d10;--panel:#1b161b;--panel2:#241c23;--line:#382a35;--text:#f7edf3;--muted:#b9aab5;--pink:#ed4f9b;--wine:#8f244e;--gold:#d8b8c7}
@@ -18,15 +18,35 @@ input,select,textarea{width:100%;background:#120f13;border:1px solid var(--line)
 nav{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-content:space-around;background:#130f14f2;border-top:1px solid var(--line);padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px;cursor:pointer}nav button.active{color:#ff83b7}nav span{display:block;font-size:19px;margin-bottom:3px}
 .modal{position:fixed;inset:0;background:#000b;z-index:20;display:none;overflow:auto;padding:16px}.modal.show{display:block}.sheet{max-width:650px;margin:20px auto;background:#1a151a;border:1px solid var(--line);border-radius:18px;padding:18px}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheethead h2{margin:0}.close{font-size:25px;background:none;border:0;color:var(--text)}.preview{width:100%;max-height:220px;object-fit:contain;margin-top:10px;border-radius:12px}.detailphoto{width:100%;max-height:300px;object-fit:contain;background:#0c090c;border-radius:14px}.detail p{line-height:1.5}.detailrow{padding:10px 0;border-bottom:1px solid var(--line)}.detailrow b{display:block;color:var(--gold);font-size:12px;margin-bottom:4px}.notice{font-size:12px;color:var(--muted);line-height:1.45;margin-top:12px}
 @media(min-width:650px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:190px}}@media(max-width:420px){.gridform{grid-template-columns:1fr}.full{grid-column:auto}.toolbar{grid-template-columns:1fr}.photo{height:135px}}
+
+body{background-image:url("festive.svg"),radial-gradient(ellipse at top,#30152b 0,#100d10 60%);background-size:280px 280px,100% 100%;background-attachment:scroll}
+header{background:#100d10f5;backdrop-filter:none}
+.hero{background-color:#1c131c;background-image:linear-gradient(135deg,#291722e8,#171217e3),url("festive.svg");padding-top:25px;border-color:#723b605f}
+.festive-title{line-height:1.55;position:relative}
+.hat-letter{position:relative;display:inline-block}
+.hat-letter:before{content:"";position:absolute;left:45%;top:-4px;transform:translateX(-50%) rotate(-12deg);width:18px;height:12px;background:#d43765;border-radius:12px 12px 2px 2px;border-bottom:3px solid #fff4f8;box-shadow:0 0 6px #ff5ba7a0;pointer-events:none}
+.hat-letter:after{content:"";width:5px;height:5px;border-radius:50%;background:#fff4f8;position:absolute;top:-7px;left:calc(45% + 4px);pointer-events:none}
+nav{backdrop-filter:none;background:#130f14;gap:2px;align-items:flex-start}
+nav button{flex:1;min-width:0;font-size:10px;padding:4px 1px;line-height:1.2;overflow-wrap:anywhere;white-space:normal}
+nav span{font-size:19px}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.comparison.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.compare-item{min-width:0;text-align:center}.compare-image{height:180px;background:#fff;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.comparison.three .compare-image{height:130px}
+.compare-item b{font-size:12px;display:block;margin-top:6px}.compare-item span{font-size:12px;overflow-wrap:anywhere}
+.comparison-label{font-size:17px;font-weight:600;color:#f5a6ca;border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
+.wish-options{display:flex;flex-wrap:wrap;gap:8px 14px}.wish-options label{display:flex;align-items:center;gap:6px;font-size:13px}.wish-options input{width:auto;accent-color:var(--pink)}
+.photo{overflow:hidden}.card{contain:layout}
+@media(max-width:420px){.hero .stat{min-width:76px;padding:9px}.comparison.three .compare-image{height:105px}.compare-item span{font-size:11px}}
 </style></head>
 <body>
-<header><div class="brand">PERFUME ARCHIVE</div><div class="sub">ТВОЯ ЛИЧНАЯ ПАРФЮМЕРНАЯ КОЛЛЕКЦИЯ</div></header>
+<header><div class="brand">PERFUME ARCHIVE</div><div class="sub">МОЯ ЛИЧНАЯ ПАРФЮМЕРНАЯ КОЛЛЕКЦИЯ</div></header>
 <main id="app"></main>
 <nav>
 <button data-page="home" class="active"><span>⌂</span>Главная</button>
 <button data-page="collection"><span>▦</span>Коллекция</button>
-<button data-page="wishlist"><span>♡</span>Хочу купить</button>
-<button data-page="favorites"><span>✦</span>Избранное</button>
+<button data-page="decants"><span>♢</span>Хочу<br>отливанты</button>
+<button data-page="bottles"><span>✧</span>Хочу<br>офлаконить</button>
 <button data-page="stats"><span>◷</span>Статистика</button>
 </nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
