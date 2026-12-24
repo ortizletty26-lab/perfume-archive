@@ -22,12 +22,19 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-conten
 body{background-image:url("festive.svg"),radial-gradient(ellipse at top,#30152b 0,#100d10 60%);background-size:280px 280px,100% 100%;background-attachment:scroll}
 header{background:#100d10f5;backdrop-filter:none}
 .hero{background-color:#1c131c;background-image:linear-gradient(135deg,#291722e8,#171217e3),url("festive.svg");padding-top:30px;border-color:#723b605f}
-.festive-title{font:clamp(16px,5.25vw,26px)/1.27 Georgia,serif;text-align:center;position:relative;margin:0 auto 9px;padding-top:10px}
+.festive-title{font:clamp(16px,5.25vw,26px)/1.27 Georgia,"Noto Serif",serif;text-align:center;position:relative;margin:0 auto 9px;padding-top:16px}
 .festive-title .title-line{display:block;white-space:nowrap;word-break:normal;overflow-wrap:normal}
-.festive-title .second-line{margin-top:22px}
+.festive-title .second-line{margin-top:30px}
 .hat-letter{position:relative;display:inline}
-.hat-letter:before{content:"";position:absolute;left:46%;top:-23px;transform:translateX(-44%) rotate(-12deg);width:36px;height:29px;background:url("santa-hat.svg") center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 1px 2px #0009)}
-.second-line .hat-letter:before{transform:translateX(-43%) rotate(9deg);width:33px;height:27px;top:-21px}
+.hat-large{--hat-size:clamp(27px,9vw,40px)}
+.hat-small{--hat-size:clamp(19px,6.2vw,29px)}
+.hat-medium{--hat-size:clamp(23px,7.6vw,35px)}
+.hat-tiny{--hat-size:clamp(17px,5.6vw,25px)}
+.hat-medium-large{--hat-size:clamp(25px,8.4vw,37px)}
+.hat-small-medium{--hat-size:clamp(21px,6.8vw,30px)}
+.hat-medium-small{--hat-size:clamp(23px,7.2vw,33px)}
+.hat-letter:before{content:"";position:absolute;left:46%;top:calc(var(--hat-size) * -.66);transform:translateX(-45%) rotate(-7deg);width:var(--hat-size);height:calc(var(--hat-size) * .8333);background:url("santa-hat.svg") center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 1px 2px #0009)}
+.card h3,.perfume-title,.compare-item .muted,#name,#original,#original2{font-family:Georgia,"Noto Serif",serif;font-weight:700}
 nav{backdrop-filter:none;background:#130f14;gap:2px;align-items:flex-start}
 nav button{flex:1;min-width:0;font-size:10px;padding:4px 1px;line-height:1.2;overflow-wrap:anywhere;white-space:normal}
 nav span{font-size:19px}
