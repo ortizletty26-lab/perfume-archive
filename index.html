@@ -19,9 +19,9 @@ nav{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-conten
 .modal{position:fixed;inset:0;background:#000b;z-index:20;display:none;overflow:auto;padding:16px}.modal.show{display:block}.sheet{max-width:650px;margin:20px auto;background:#1a151a;border:1px solid var(--line);border-radius:0;padding:18px}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheethead h2{margin:0}.close{font-size:25px;background:none;border:0;color:var(--text)}.preview{width:100%;max-height:220px;object-fit:contain;margin-top:10px;border-radius:12px}.detailphoto{width:100%;max-height:300px;object-fit:contain;background:#0c090c;border-radius:0}.detail p{line-height:1.5}.detailrow{padding:10px 0;border-bottom:1px solid var(--line)}.detailrow b{display:block;color:var(--gold);font-size:12px;margin-bottom:4px}.notice{font-size:12px;color:var(--muted);line-height:1.45;margin-top:12px}
 @media(min-width:650px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:190px}}@media(max-width:420px){.gridform{grid-template-columns:1fr}.full{grid-column:auto}.toolbar{grid-template-columns:1fr}.photo{height:135px}}
 
-body{background-image:url("festive.svg"),radial-gradient(ellipse at top,#30152b 0,#100d10 60%);background-size:280px 280px,100% 100%;background-attachment:scroll}
+body{background:#100d10;position:relative;isolation:isolate}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#100d1026,#100d1040),url("archive-background.webp") center center/cover no-repeat}
 header{background:#100d10f5;backdrop-filter:none}
-.hero{background-color:#1c131c;background-image:linear-gradient(135deg,#291722e8,#171217e3),url("festive.svg");padding:12px;border-color:#723b605f;border-radius:0}
+.hero{background:linear-gradient(135deg,#211523cf,#141015b8);padding:12px;border-color:#723b605f;border-radius:0}
 .card h3,.perfume-title,.compare-item .muted,#name,#original,#original2{font-family:Georgia,"Noto Serif",serif;font-weight:700}
 nav{backdrop-filter:none;background:#130f14;gap:2px;align-items:flex-start}
 nav button{flex:1;min-width:0;font-size:10px;padding:4px 1px;line-height:1.2;overflow-wrap:anywhere;white-space:normal}
@@ -36,6 +36,7 @@ nav span{font-size:19px}
 .photo{overflow:hidden}.card{contain:layout}
 @media(max-width:420px){.hero .stat{min-width:76px;padding:9px}.comparison.three .compare-image{height:105px}.compare-item span{font-size:11px}}
 .hero .stats{margin-top:0;justify-content:center}.hero .stat{border-radius:0}.detail-value{white-space:pre-wrap;overflow-wrap:anywhere}.note-details{margin-top:12px}
+.home-recent .cards{width:90%;margin-inline:auto}.home-recent .cardbody{padding:9px}.home-recent .cardfoot{flex-wrap:wrap}.home-recent .cardfoot .btn.small{padding:7px 8px;max-width:100%}.home-recent h2{color:#fff;text-shadow:0 2px 6px #000}
 </style></head>
 <body>
 <header><div class="brand">PERFUME ARCHIVE</div></header>
